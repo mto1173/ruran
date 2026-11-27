@@ -9,9 +9,9 @@
   var mm = ("0" + (now.getMonth() + 1)).slice(-2);
   closedImg.onerror = function () {
     closedImg.onerror = null;
-    closedImg.src = "images/closed.jpg";
+    closedImg.src = "img/closed.jpg";
   };
-  closedImg.src = "images/closed-" + now.getFullYear() + "-" + mm + ".jpg";
+  closedImg.src = "img/closed-" + now.getFullYear() + "-" + mm + ".jpg";
 
   if (!FEED_URL) return;
 
