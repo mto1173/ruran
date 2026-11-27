@@ -859,11 +859,15 @@ aside.drawer-menu.is-open {
 /* ==========================================================
    ▼ ここから：店舗情報
    ========================================================== */
+.sec-title {
+  padding: .5em 1.5em;
+}
 .shop-info-inner {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
   align-items: flex-start;
+  padding: 0 1.5em;
 }
 
 .shop-info-photo {
