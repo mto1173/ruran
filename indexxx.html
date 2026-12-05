@@ -22,7 +22,7 @@
   <script src="js/insta.js" defer></script>
 
 <!-- //トラッキングコード -->
-  
+
 </head>
 <body>
 
@@ -117,7 +117,7 @@
         <p class="drawer-message">木の香りがする、小さなお店</p>
         <span class="drawer-line" aria-hidden="true"></span>
         <a class="drawer-instagram"
-           href="https://www.instagram.com/"
+           href="https://www.instagram.com/cafe_le.lin/"
            target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -155,14 +155,15 @@
         <p class="hero-copy__text">木の香りがする 小さなお店</p>
       </div>
 
-      <!-- 混み具合表示（あとでFirebaseの値に差し替える） -->
-      <aside class="crowd-status" aria-label="ただいまの混み具合" aria-live="polite">
+      <!-- 混み具合表示（第6歩でFirebaseと接続済み。書き換えは js/crowd.js が担当）
+           ★変更点：aside・丸印・状態の文字・最終更新に id を付けた -->
+      <aside class="crowd-status" id="crowdStatus" aria-label="ただいまの混み具合" aria-live="polite">
         <p class="crowd-status__label">ただいまの混み具合</p>
         <div class="crowd-status__main">
-          <span class="crowd-status__dot" aria-hidden="true"></span>
-          <p class="crowd-status__value">すぐにご案内できます</p>
+          <span class="crowd-status__dot" id="crowdStatusDot" aria-hidden="true"></span>
+          <p class="crowd-status__value" id="crowdStatusValue">読み込み中…</p>
         </div>
-        <p class="crowd-status__updated">最終更新：13:33</p>
+        <p class="crowd-status__updated" id="crowdStatusUpdated"></p>
       </aside>
     </section>
 
@@ -182,11 +183,13 @@
     </div>
 
     <div class="concept__content">
-      <p class="concept__eyebrow">OUR CONCEPT</p>
+      <p class="concept__eyebrow">CONCEPT</p>
 
-      <h2 class="concept__title">
+      <h2 class="concept__heading">コンセプト</h2>
+
+      <p class="concept__title">
         木の香りがする、小さなお店
-      </h2>
+      </p>
 
       <p class="concept__text">
         木のぬくもりと、おいしい料理<br>
@@ -203,63 +206,70 @@
   <!-- ==========================================================
        ▼ ここから：メニュー（まだ空。あとでランチ・ディナー・ドリンクを追加）
        ========================================================== -->
-       <section class="menu" id="menu">
+       <section class="menu-sec" id="menu">
+        <div class="menu-head">
+          <p class="concept__eyebrow">MENU</p>
+          <h2 class="concept__heading">メニュー</h2>
+        </div>
+        <div class="menu">
         <div class="menu-panel menu-panel--lunch">
           <img class="menu-photo" src="img/lunc.JPG" alt="ランチの料理">
-          <h2 class="menu-title">ランチ</h2>
+          <h3 class="menu-title">ランチ</h3>
           <p class="menu-time">11:30–15:30（L.O. 14:45）</p>
           <a class="menu-btn" href="lunch.html"><span>ランチメニューを見る</span></a>
         </div>
         <div class="menu-panel menu-panel--dinner">
           <img class="menu-photo" src="img/dyn.JPG" alt="ディナーの料理">
-          <h2 class="menu-title">ディナー</h2>
+          <h3 class="menu-title">ディナー</h3>
           <p class="menu-time">18:00–21:00（L.O. 20:00）</p>
           <a class="menu-btn" href="dinner.html"><span>ディナーメニューを見る</span></a>
+        </div>
         </div>
       </section>
   <!-- -=========================================================
       ▼ ここから : sns
       =========================================================== -->
       <section class="insta" id="instagram">
-        <h2 class="insta-title">インスタグラム</h2>
+        <p class="concept__eyebrow">INSTAGRAM</p>
+        <h2 class="concept__heading">インスタグラム</h2>
         <div class="insta-grid">
           <a class="insta-tile insta-tile--big" data-slot="0" href="https://www.instagram.com/cafe_le.lin/" target="_blank" rel="noopener">
-            <img src="img/insta1.jpg" alt="最新の投稿" loading="lazy">
+            <img src="img/insta1.jpg" alt="看板メニューのレモンステーキ丼" loading="lazy">
           </a>
           <a class="insta-tile" data-slot="1" href="https://www.instagram.com/cafe_le.lin/" target="_blank" rel="noopener">
-            <img src="img/insta2.jpg" alt="最新の投稿" loading="lazy">
-          </a>
-          <a class="insta-tile" data-slot="closed" href="https://www.instagram.com/p/DfJTdpzCv_E/" target="_blank" rel="noopener">
-            <img alt="今月の定休日" loading="lazy">
+            <img src="img/insta2.jpg" alt="るらんのランチプレート" loading="lazy">
           </a>
         </div>
+        <a class="insta-calendar" data-slot="closed" href="https://www.instagram.com/p/DfJTdpzCv_E/" target="_blank" rel="noopener">
+          <img alt="今月の営業日カレンダー" loading="lazy">
+        </a>
         <a class="insta-btn" href="https://www.instagram.com/cafe_le.lin/" target="_blank" rel="noopener">インスタグラムを見る</a>
       </section>
       <!-- -=========================================================
       ▼ ここから : ニュース
       =========================================================== -->
       <section class="news" id="news">
-        <p class="news-eyebrow">Infomation</p>
-        <h2 class="news-title">お知らせ</h2>
-      
+        <p class="concept__eyebrow">INFORMATION</p>
+        <h2 class="concept__heading">お知らせ</h2>
+
         <div class="news-grid">
           <!-- 大きいカード(最新の1件) -->
-          <a class="news-card news-card--big" href="#">
-            <img src="img/news1.jpg" alt="" loading="lazy">
+          <a class="news-card news-card--big" href="https://www.instagram.com/p/DfbY_iViL9p/" target="_blank" rel="noopener">
+            <img src="img/news-osechi.jpg" alt="おせち3段重とオードブルのご案内" loading="lazy" style="object-position: 50% 38%;">
             <div class="news-card__body">
-              <span class="news-tag">新メニュー</span>
-              <time class="news-date" datetime="2026-10-28">2026.10.28</time>
-              <p class="news-text">秋の限定ランチが始まりました</p>
+              <span class="news-tag">おせち</span>
+              <time class="news-date" datetime="2026-11-07">2026.11.07</time>
+              <p class="news-text">おせち・オードブルのご予約受付中（各20個限定）</p>
             </div>
           </a>
-      
+
           <!-- 小さいカード①② -->
           <a class="news-card" href="#">
             <time class="news-date" datetime="2026-10-20">2026.10.20</time>
             <span class="news-tag news-tag--pink">お知らせ</span>
             <p class="news-text">11月の定休日のご案内</p>
           </a>
-      
+
           <a class="news-card" href="#">
             <time class="news-date" datetime="2026-10-05">2026.10.05</time>
             <span class="news-tag">イベント</span>
@@ -267,6 +277,9 @@
           </a>
         </div>
       </section>
+
+  <!-- ★第6歩で追加：混み具合表示の係（Firebaseの掲示板を見て札を書き換える） -->
+  <script type="module" src="js/crowd.js"></script>
 
 </body>
 </html>

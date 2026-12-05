@@ -51,6 +51,37 @@ body.drawer-active {
 }
 
 
+.concept__heading {
+  margin: 0 0 14px;
+  color: var(--color-ink);
+  font-family: var(--font-round);
+  font-size: 15px;
+  font-weight: 100;
+  letter-spacing: .12em;
+  text-align: center;
+}
+.shop-eyebrow {
+  margin: 0;
+  padding: 56px 16px 0;
+  color: #2f756f;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  }
+  
+  .sec-title {
+  margin: 4px 0 28px;
+  padding: 0 16px;
+  color: var(--color-ink);
+  font-family: var(--font-round);
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  }/* タイトル */
+  
+
+
 /* ==========================================================
    ▼ ここから：ヘッダー（ロゴ・PC用ナビ・ハンバーガーボタン）
    ========================================================== */
@@ -213,6 +244,15 @@ header.test {
   animation: hero-char-in 0.55s ease forwards;
 }
 
+.splide .splide__slide img {
+  transform: scale(1);
+  transition: transform 6s ease-out;
+}
+
+.splide .splide__slide.is-active img {
+  transform: scale(1.06); /* 表示中の写真だけ、6%ゆっくり拡大 */
+}
+
 @keyframes hero-char-in {
   to {
     opacity: 1;
@@ -278,9 +318,14 @@ header.test {
 /* =====================================
    menu
    ===================================== */
-.menu {
+   .menu-head {
+    padding: 56px 16px 40px;
+    background: var(--color-paper);
+    text-align: center;
+  }
+   .menu {
   /* 色・書体はここだけ変えればOK */
-  --lunch-bg: #E9A7B6;
+  --lunch-bg: #F2C94C;
   --lunch-ink: #3b1822;
   --dinner-bg: #1f9c93;
   --dinner-ink: #ffffff;
@@ -363,6 +408,7 @@ header.test {
 }
 .insta-tile { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #e8e2dd; }
 .insta-tile--big { grid-column: 1 / -1; }
+.insta-tile--wide { grid-column: 1 / -1; aspect-ratio: 16 / 9;}
 .insta-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .insta-btn {
@@ -455,7 +501,12 @@ header.test {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  animation: concept-image-in 1.4s ease-out both;
+  transform: scale(1);
+  transition: transform 8s ease-out; /* 8秒かけてゆっくり */
+}
+
+.concept__image.is-visible img {
+  transform: scale(1.08); /* 8%だけ拡大 */
 }
 
 .concept__content {
@@ -464,10 +515,13 @@ header.test {
 }
 
 .concept__eyebrow {
+  font-family: "M PLUS Rounded 1c",sans-serif;
   margin: 0 0 20px;
+  padding-top: .5em;
   color: #2f756f;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
+  text-align: center;
 }
 
 .concept__title {
@@ -492,16 +546,16 @@ header.test {
   line-height: 2;
 }
 
-@keyframes concept-image-in {
+/* @keyframes concept-image-in {
   from {
     opacity: 0;
     transform: scale(1.06);
-  }
+  } */
   to {
     opacity: 1;
     transform: scale(1);
   }
-}
+
 
 
 /* ==========================================================
@@ -859,9 +913,6 @@ aside.drawer-menu.is-open {
 /* ==========================================================
    ▼ ここから：店舗情報
    ========================================================== */
-.sec-title {
-  padding: .5em 1.5em;
-}
 .shop-info-inner {
   display: flex;
   flex-wrap: wrap;
@@ -916,8 +967,24 @@ aside.drawer-menu.is-open {
   margin-top: 8px;
   text-align: right;
 }
-
-
+/* ==========================================================
+   ▼ 動きのやつ
+   ========================================================== */
+   .reveal {
+    transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-init {
+    opacity: 0;
+    transform: translateY(16px) scale(1.02);
+    filter: blur(8px);
+  }
+  .reveal-init.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 /* ==========================================================
    ▼ ここから：メディアクエリ集約（全部ここにまとめた）
    上から順に：タブレット（1024px）→ スマホ（768px）→ 動きを減らす設定
@@ -990,7 +1057,7 @@ aside.drawer-menu.is-open {
   /* menu：スマホは上下 */
   .menu { flex-direction: column; }
   .menu-panel { flex-basis: 50%; padding: 20px 24px; }
-  .menu-photo { height: 11vh; margin-bottom: .8em; }
+  .menu-photo { height: 20vh; margin-bottom: .8em; }
   .menu-btn { margin-top: 1em; padding: .55em 1.4em; font-size: 15px; }
 
   /* コンセプト */
