@@ -60,16 +60,16 @@ body.drawer-active {
   letter-spacing: .12em;
   text-align: center;
 }
-.shop-eyebrow {
+/* .shop-eyebrow {
   margin: 0;
   padding: 56px 16px 0;
   color: #2f756f;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-align: center;
-  }
+  } */
   
-  .sec-title {
+  /* .sec-title {
   margin: 4px 0 28px;
   padding: 0 16px;
   color: var(--color-ink);
@@ -78,7 +78,7 @@ body.drawer-active {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-align: center;
-  }/* タイトル */
+  }タイトル */
   
 
 
@@ -397,7 +397,12 @@ header.test {
 }
 .insta *, .insta *::before, .insta *::after { box-sizing: inherit; }
 
-.insta-title { margin: 0 0 20px; font-size: clamp(24px, 4vw, 36px); font-weight: 700; letter-spacing: .12em; }
+/* .insta-title { 
+  margin: 0 0 20px; 
+  font-size: clamp(24px, 4vw, 36px); 
+  font-weight: 700; 
+  letter-spacing: .12em; 
+} */
 
 .insta-grid {
   display: grid;
@@ -799,20 +804,20 @@ aside.drawer-menu.is-open {
   text-align: center;
 }
 
-.news-eyebrow {
+/* .news-eyebrow {
   margin: 0;
   color: #2f756f;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
-}
+} */
 
-.news-title {
+/* .news-title {
   margin: 4px 0 28px;
   color: var(--color-ink);
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 500;
   letter-spacing: 0.12em;
-}
+} */
 
 /* 大1枚+小2枚の土台 */
 .news-grid {
