@@ -414,6 +414,47 @@ header.test {
 .insta-tile { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #e8e2dd; }
 .insta-tile--big { grid-column: 1 / -1; }
 .insta-tile--wide { grid-column: 1 / -1; aspect-ratio: 16 / 9;}
+/* YouTubeの動画っぽく見せる再生ボタン */
+.insta-tile--wide {
+  position: relative; /* ボタンを重ねる土台 */
+}
+
+/* 赤い角丸の四角 */
+.insta-tile--wide::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 68px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgb(230 30 30 / 92%);
+  transform: translate(-50%, -50%);
+  transition: background 0.2s ease;
+  pointer-events: none;
+}
+
+/* 白い三角(▶) */
+.insta-tile--wide::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent #fff;
+  transform: translate(-35%, -50%);
+  pointer-events: none;
+}
+
+/* マウスを乗せたら、赤を少し濃く */
+.insta-tile--wide:hover::before {
+  background: rgb(255 0 0);
+}
 .insta-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .insta-btn {
