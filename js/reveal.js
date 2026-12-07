@@ -9,7 +9,7 @@ const watcher = new IntersectionObserver((entries) => {
       watcher.unobserve(entry.target);
     }
   });
-}, { threshold: 0.2 });
+}, { threshold: 0.05 });
 
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {
