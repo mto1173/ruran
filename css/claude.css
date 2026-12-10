@@ -1182,3 +1182,10 @@ aside.drawer-menu.is-open {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* スマホだけ：ぼかしなしで、すーっと浮き上がる */
+@media (max-width: 769px) {
+  .reveal-init {
+    filter: none;
+    transform: translateY(24px);
+  }}
