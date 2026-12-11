@@ -9,7 +9,8 @@ const watcher = new IntersectionObserver((entries) => {
       watcher.unobserve(entry.target);
     }
   });
-}, { threshold: 0.05 });
+}, { threshold: 0.35, rootMargin: '0px 0px -15% 0px' });
+
 
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {
