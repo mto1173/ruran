@@ -1185,6 +1185,19 @@ aside.drawer-menu.is-open {
 
 /* スマホだけ：ぼかしなしで、すーっと浮き上がる */
 @media (max-width: 769px) {
+  .reveal {
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-init {
+    filter: none;
+    transform: translateY(24px);
+  }
+  .reveal-init.is-visible {
+    filter: none;
+  }
+}
+/* スマホだけ：ぼかしなしで、すーっと浮き上がる
+@media (max-width: 769px) {
   .reveal-init {
     filter: none;
     transform: translateY(24px);
@@ -1193,4 +1206,4 @@ aside.drawer-menu.is-open {
     }
     .reveal-init.is-visible {
       filter: none;}
-  }}
+  }} */
