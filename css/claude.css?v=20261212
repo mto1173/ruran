@@ -1188,4 +1188,9 @@ aside.drawer-menu.is-open {
   .reveal-init {
     filter: none;
     transform: translateY(24px);
+    .reveal {
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-init.is-visible {
+      filter: none;}
   }}
