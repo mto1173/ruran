@@ -4,33 +4,180 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ダイニングカフェるらん</title>
-  <meta name="description" content="波佐見町のダイニングカフェ「るらん」。人気のレモンステーキ丼をはじめ、ランチ・ディナーのメニューをご紹介。木のぬくもりのある店内でゆっくりどうぞ。">
+  <title>ランチ | ダイニングカフェるらん</title>
+  <meta name="description" content="波佐見町のダイニングカフェ「るらん」のランチメニュー。人気のレモンステーキ丼、Aランチ、Bランチ、カレー、コーヒー、アイスをご紹介。">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css@1.0.15/destyle.css">
-  <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
-  <!-- <link rel="stylesheet" type="text/css" href="./css/style.css"> -->
-  <link rel="stylesheet" href="css/claude.css">
+  <link rel="stylesheet" href="css/claude.css?v=20261214">
+  <link rel="stylesheet" href="css/sub.css?v=20261214">
   <!-- googlefonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Kurenaido&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=M+PLUS+Rounded+1c:wght@100;400;500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
   <!-- //googlefonts -->
-  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
-  <script src="js/script.js" defer></script>
-  <script src="js/splide.js" defer></script>
   <script src="js/drawer.js" defer></script>
-  <script src="js/insta.js" defer></script>
-  <script src="js/reveal.js" defer></script>
-
-<!-- //トラッキングコード -->
-
+  <script src="js/reveal.js?v=20261212" defer></script>
+  <script src="js/sub.js?v=20261214" defer></script>
 </head>
-<body>
+<body id="top" class="sub-page sub-page--lunch">
 
-<p>らっしゃい</p>
+  <!-- ==========================================================
+       ▼ ヘッダー（index.html と同じ。リンクだけ index.html# にした）
+       ========================================================== -->
+  <header class="test">
+    <div class="beside">
+      <img src="img/rurankao.gif" alt="るらんちゃん" class="header-icon">
+      <div class="header-logo-wrap">
+        <a href="index.html"><img src="img/7227cf24-f1f2-4ec0-80d4-7a0543cd1922.png" alt="Dining Cafe るらん" class="header-logo"></a>
+      </div>
+      <nav class="pc-nav" aria-label="メインメニュー">
+        <a href="index.html#concept">コンセプト</a>
+        <a href="index.html#menu">メニュー</a>
+        <a href="index.html#instagram">インスタグラム</a>
+        <a href="index.html#news">お知らせ</a>
+      </nav>
+    </div>
 
-  <!-- ★第6歩で追加：混み具合表示の係（Firebaseの掲示板を見て札を書き換える） -->
-  <script type="module" src="js/crowd.js"></script>
+    <button class="burger"
+            id="drawer-open"
+            type="button"
+            aria-label="メニューを開く"
+            aria-controls="drawer-menu"
+            aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- ドロワーメニュー（スマホで右から出るメニュー） -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <aside class="drawer-menu" id="drawer-menu"
+         aria-label="メニュー" aria-hidden="true" inert>
+    <button class="drawer-close" type="button" aria-label="メニューを閉じる">
+      ×
+    </button>
+
+    <div class="drawer-logo">
+      <img src="img/rurankao.gif" alt="" class="drawer-mascot">
+      <div class="header-logo-wrap">
+        <img src="img/7227cf24-f1f2-4ec0-80d4-7a0543cd1922.png" alt="Dining Cafe るらん" class="drawer-logo-text">
+      </div>
+    </div>
+
+    <div class="drawer-heading">
+      <span></span><p>MENU</p><span></span>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="index.html#concept">コンセプト</a>
+      <a href="index.html#menu">メニュー</a>
+      <a href="index.html#instagram">インスタグラム</a>
+      <a href="index.html#news">お知らせ</a>
+    </nav>
+
+    <footer class="drawer-footer">
+      <svg class="drawer-leaf" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 38 C20 26 21 16 28 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M24 14 C16 12 12 8 11 3 C19 4 24 8 24 14Z" fill="currentColor" opacity=".75"/>
+        <path d="M22 24 C29 22 33 18 34 13 C26 14 22 18 22 24Z" fill="currentColor" opacity=".75"/>
+        <path d="M20 30 C13 29 9 25 8 20 C15 21 20 24 20 30Z" fill="currentColor" opacity=".75"/>
+      </svg>
+      <p class="drawer-message">木の香りがする、小さなお店</p>
+      <span class="drawer-line" aria-hidden="true"></span>
+      <a class="drawer-instagram"
+         href="https://www.instagram.com/cafe_le.lin/"
+         target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>
+        </svg>
+        Instagram
+      </a>
+    </footer>
+  </aside>
+
+
+  <main class="sub">
+
+    <!-- ==========================================================
+         ▼ ページの見出し（コンセプトと同じ作り）
+         ========================================================== -->
+    <section class="sub-hero">
+      <p class="concept__eyebrow">LUNCH</p>
+      <h1 class="concept__heading">ランチ</h1>
+      <span class="sub-hero__line" aria-hidden="true"></span>
+      <!-- ★営業時間が決まったら、○○を書き換える -->
+      <p class="sub-hours">営業時間（確認中）<br>平日　○○:○○〜○○:○○　／　土日　○○:○○〜○○:○○</p>
+    </section>
+
+
+    <!-- ==========================================================
+         ▼ メニュー
+         料理を増やすときは、<li class="dish reveal"> ～ </li> を
+         コピーして、写真のファイル名・alt・料理名を変える
+         ========================================================== -->
+    <section class="sub-sec">
+
+      <h2 class="sub-heading">ランチメニュー</h2>
+      <ul class="dish-grid">
+        <li class="dish">
+          <img class="reveal" src="img/lunch-lemon.jpg" alt="レモンステーキ丼" loading="lazy">
+          <h3 class="dish__name">レモンステーキ丼</h3>
+        </li>
+        <li class="dish">
+          <img class="reveal" src="img/lunch-a.jpg" alt="Aランチ" loading="lazy">
+          <h3 class="dish__name">Aランチ</h3>
+        </li>
+        <li class="dish">
+          <img class="reveal" src="img/lunch-b.jpg" alt="Bランチ" loading="lazy">
+          <h3 class="dish__name">Bランチ</h3>
+        </li>
+        <li class="dish">
+          <img class="reveal" src="img/lunch-curry.jpg" alt="カレー" loading="lazy">
+          <h3 class="dish__name">カレー</h3>
+        </li>
+      </ul>
+
+      <h2 class="sub-heading">ドリンク・デザート</h2>
+      <ul class="dish-grid">
+        <li class="dish">
+          <img class="reveal" src="img/lunch-coffee.jpg" alt="コーヒー" loading="lazy">
+          <h3 class="dish__name">コーヒー</h3>
+        </li>
+        <li class="dish">
+          <img class="reveal" src="img/lunch-ice.jpg" alt="アイス" loading="lazy">
+          <h3 class="dish__name">アイス</h3>
+        </li>
+      </ul>
+
+      <p class="sub-note">※ 金額は変わることがありますので、お店でご確認ください。</p>
+
+    </section>
+  </main>
+
+
+  <!-- ==========================================================
+       ▼ フッター（写真＋下に細い帯のコピーライト）
+       ========================================================== -->
+  <footer class="site-footer">
+    <div class="site-footer__photo">
+      <picture>
+        <source media="(max-width: 769px)" srcset="img/footer-sp.jpg">
+        <img src="img/footer.jpg" alt="" loading="lazy">
+      </picture>
+    </div>
+    <p class="site-footer__copy">© 2014–<span id="year">2026</span> Dining Cafe るらん</p>
+  </footer>
+
+  <!-- 上に戻るボタン（少しスクロールしたら、ふわっと出る） -->
+  <a class="to-top" href="#top" aria-label="ページの一番上へ戻る">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="M5 12l7-7 7 7"/>
+    </svg>
+  </a>
 
 </body>
 </html>
