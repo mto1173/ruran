@@ -10,6 +10,7 @@
   <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
   <!-- <link rel="stylesheet" type="text/css" href="./css/style.css"> -->
   <link rel="stylesheet" href="css/claude.css">
+  <link rel="stylesheet" href="css/sub.css">
   <!-- googlefonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +23,7 @@
   <script src="js/insta.js" defer></script>
   <!-- <script src="js/reveal.js" defer></script> -->
   <script src="js/reveal.js?v=20261212" defer></script>
+  <script src="js/sub.js?v=20261214" defer></script>
   
 <!-- //トラッキングコード -->
 
@@ -330,6 +332,28 @@
     </p>
   </div>
 </section>
+
+  <!-- ==========================================================
+       ▼ フッター（写真＋下に細い帯のコピーライト）
+       ========================================================== -->
+       <footer class="site-footer">
+        <div class="site-footer__photo">
+          <picture>
+            <source media="(max-width: 769px)" srcset="img/footer-sp.jpg">
+            <img src="img/footer.jpg" alt="" loading="lazy">
+          </picture>
+        </div>
+        <p class="site-footer__copy">© 2014–<span id="year">2026</span> Dining Cafe るらん</p>
+      </footer>
+    
+      <!-- 上に戻るボタン（少しスクロールしたら、ふわっと出る） -->
+      <a class="to-top" href="#top" aria-label="ページの一番上へ戻る">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"/>
+          <path d="M5 12l7-7 7 7"/>
+        </svg>
+      </a>
+    
 
 
   <!-- ★第6歩で追加：混み具合表示の係（Firebaseの掲示板を見て札を書き換える） -->
