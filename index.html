@@ -27,6 +27,29 @@
   
 <!-- //トラッキングコード -->
 
+<meta property="og:title" content="ダイニングカフェ るらん｜波佐見町のランチ・ディナー">
+<meta property="og:description" content="波佐見町のダイニングカフェ「るらん」。人気のレモンステーキ丼をはじめ、ランチ・ディナーのメニューをご紹介。">
+<meta property="og:type" content="website">
+<!-- <meta property="og:image" content="https://mto1173.github.io/ruran/ここに外観写真のパス"> -->
+
+
+<!-- <script type="application/ld+json">
+  {
+    urlとランチ時間がはっきり決まってから
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "ダイニングカフェ るらん",
+    "url": "https://mto1173.github.io/ruran/",
+    "telephone": "0956-59-6788",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "長崎県",
+      "addressLocality": "東彼杵郡波佐見町",
+      "streetAddress": "宿郷428"
+    },
+    "servesCuisine": "カフェ・洋食"
+  }
+  </script> -->
 </head>
 <body>
 
@@ -46,10 +69,12 @@
          ========================================================== -->
     <header class="test">
       <div class="beside">
-        <img src="img/rurankao.gif" alt="るらんちゃん" class="header-icon">
-        <h1 class="header-logo-wrap">
+        <a href="#top">
+          <img src="img/rurankao.gif" alt="るらんちゃん" class="header-icon">
+          <h1 class="header-logo-wrap">
           <img src="img/7227cf24-f1f2-4ec0-80d4-7a0543cd1922.png" alt="Dining Cafe るらん" class="header-logo">
         </h1>
+        </a>
         <!-- PC用ナビ -->
         <nav class="pc-nav" aria-label="メインメニュー">
           <a href="#concept">コンセプト</a>
@@ -90,12 +115,14 @@
       </button>
 
       <!-- ロゴ -->
-      <div class="drawer-logo">
+      <a href="#top">
+      <div class="drawer-logo" id="top">
         <img src="img/rurankao.gif" alt="" class="drawer-mascot">
-        <div class="header-logo-wrap">
-          <img src="img/7227cf24-f1f2-4ec0-80d4-7a0543cd1922.png" alt="Dining Cafe るらん" class="drawer-logo-text">
+          <div class="header-logo-wrap">
+            <img src="img/7227cf24-f1f2-4ec0-80d4-7a0543cd1922.png" alt="Dining Cafe るらん" class="drawer-logo-text">
+          </div>
         </div>
-      </div>
+      </a>
 
       <!-- 「── MENU ──」の見出し -->
       <div class="drawer-heading">
@@ -143,7 +170,10 @@
       <div class="splide__track">
         <ul class="splide__list">
           <li class="splide__slide">
-            <img src="img/test.jpg" alt="">
+            <picture><!-- スマホ・その他-->
+              <source media="(max-width: 769px)" srcset="img/cafee.jpg"><!-- スマホ -->
+              <img src="img/test.jpg" alt=""><!-- pc -->
+            </picture>
           </li>
           <li class="splide__slide">
             <img src="img/kara1.JPG" alt="">

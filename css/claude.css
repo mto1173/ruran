@@ -108,6 +108,11 @@ header.test {
   gap: 10px;
 }
 
+.beside a {
+  display: flex;
+  align-items: center;
+}
+
 .header-icon {
   flex: 0 0 auto;
   width: 42px;
